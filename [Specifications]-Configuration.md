@@ -127,3 +127,42 @@ SWDiscovery(config).something(h1)
                            .bind("block1").subStr(0,"?i")
     </script>
 ```
+```
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/p2m2/discovery@nodejs_example_configuration_builder/dist/discovery-web.min.js"> </script> 
+<script>
+
+var turtleContent = `@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+                                            @prefix ns0: <http://www.some-ficticious-zoo.com/rdf#> .
+
+                                            ns0:lion ns0:name "Lion" ;
+                                                     ns0:species "Panthera leo" ;
+                                                     ns0:class "Mammal" .
+                                            ns0:tarantula
+                                                ns0:name "Tarantula" ;
+                                                ns0:species "Avicularia avicularia" ;
+                                                ns0:class "Arachnid" .
+
+                                            ns0:hippopotamus
+                                                ns0:name "Hippopotamus" ;
+                                                ns0:species "Hippopotamus amphibius" ;
+                                                ns0:class "Mammal" .`;
+
+  const configTurtleContent = SWDiscoveryConfiguration
+                 .init()
+                 .rdfContent(turtleContent)
+                 .setPageSize(5)
+                 .setSizeBatchProcessing(10)
+                 .setLogLevel("debug")
+                 .setCache(false)
+
+
+
+ const results = SWDiscovery(configTurtleContent)
+                               .prefix("ns0","http://www.some-ficticious-zoo.com/rdf#")
+                               .something("h1")
+                               .isSubjectOf("ns0:name")
+                                .select("h1").commit().raw().then( (res) => { console.log(JSON.stringify(res)); } );
+
+
+</script>
+```
