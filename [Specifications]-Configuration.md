@@ -127,7 +127,7 @@ SWDiscovery(config).something(h1)
                            .bind("block1").subStr(0,"?i")
     </script>
 ```
-```
+```html
 <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/p2m2/discovery@nodejs_example_configuration_builder/dist/discovery-web.min.js"> </script> 
 <script>
 
