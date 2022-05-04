@@ -29,7 +29,7 @@ val config: String = ConfigurationBuilder.file("http://localhost:8080/animals_ba
 ### local file (rdf)
 
 ```scala
-val config: String = ConfigurationBuilder.file("animals_basic.ttl","text/turtle").toString
+val config: String = ConfigurationBuilder.file("local://animals_basic.ttl","text/turtle").toString
 ```
 
 ### mimetype
@@ -68,7 +68,7 @@ debpedia:
 
 ```scala
 val config: String = ConfigurationBuilder.catalog("dbpedia")
-                                         .file("animals_basic.ttl","text/turtle")
+                                         .file("local://animals_basic.ttl","text/turtle")
                                          .sparqlEndpoint("https://xxxxx.org/sparql/")
                                          .toString
 ```
