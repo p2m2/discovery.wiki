@@ -17,10 +17,10 @@ SPARQLNameIdentifier:
   - mimetype: "application/sparql-query"
 ```
 
-#### HTTP File
+#### HTTP/Local File
 
 ```yml
-DBPedia:
+FileId:
   - url: <http:...> or <local://>
   - auth:  #digest|basic
   - login : 
@@ -28,4 +28,12 @@ DBPedia:
   - mimetype: "text/turtle"
 ```
 
-## Proxy Service
+## Discovery usage
+
+### set
+```scala
+SWDiscoveryConfiguration.init()
+                        .catalog("http://<something.yml>") // or .catalog("local://<something.yml>")
+                        .sparqlEndpoint("SPARQLNameIdentifier")
+                        .file("FileId")
+```
